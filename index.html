@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mid-Quarter 2 Review Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style id="app-style">
+:root {
+  --bg: #F7F4EE; --surface: #FFFFFF; --ink: #172A45; --text: #2E3644; --muted: #5B6472;
+  --line: #D8CFBF; --accent: #9A5B13; --good: #1E6B43; --good-bg: #E3F2E8; --bad: #A33A2B; --bad-bg: #F8E4E0;
+  --a: #1F4E8C; --b: #8A4B0F; --c: #2E6B3A; --d: #6B3A8A; --chip: #ECE5D8; --on-tile: #FFFFFF; --paper: #FFFFFF;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111A28; --surface: #1A2638; --ink: #F2EEE6; --text: #DCE2EA; --muted: #A9B4C2;
+    --line: #2E3D54; --accent: #E8B04B; --good: #7FD3A1; --good-bg: #173527; --bad: #F2A091; --bad-bg: #3A1E1A;
+    --a: #3D6FB5; --b: #A9642A; --c: #3F8A50; --d: #8A57AD; --chip: #24344B; --on-tile: #FFFFFF; --paper: #F7F4EE;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111A28; --surface: #1A2638; --ink: #F2EEE6; --text: #DCE2EA; --muted: #A9B4C2;
+  --line: #2E3D54; --accent: #E8B04B; --good: #7FD3A1; --good-bg: #173527; --bad: #F2A091; --bad-bg: #3A1E1A;
+  --a: #3D6FB5; --b: #A9642A; --c: #3F8A50; --d: #8A57AD; --chip: #24344B; --on-tile: #FFFFFF; --paper: #F7F4EE;
+  color-scheme: dark;
+}
+:root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+body { font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 1.125rem; line-height: 1.45; }
+h1, h2, h3 { font-family: 'Source Serif 4', Georgia, serif; color: var(--ink); margin: 0; line-height: 1.15; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+.eyebrow { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; }
+button { font: inherit; cursor: pointer; }
+.btn { border: 0; border-radius: 12px; padding: 0.85rem 1.25rem; font-weight: 700; min-height: 48px; background: var(--ink); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; }
+.btn.secondary { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.btn.small { min-height: 44px; padding: 0.5rem 0.9rem; font-size: 1rem; }
+.btn:focus-visible, .tile:focus-visible, summary:focus-visible, label.btn:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.start h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0.4rem 0 0.6rem; }
+.rounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+.round-btn { text-align: left; border: 2px solid var(--line); background: var(--surface); color: var(--text); border-radius: 16px; padding: 1rem; min-height: 96px; }
+.round-btn strong { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.4rem; color: var(--ink); }
+.round-btn:hover { border-color: var(--accent); }
+.tip { margin: 1rem 0 0; padding: 0.75rem 1rem; border-radius: 12px; background: var(--chip); }
+.bar { height: 10px; background: var(--chip); border-radius: 6px; overflow: hidden; margin: 0.75rem 0 1rem; }
+.bar > div { height: 100%; width: 0; background: var(--accent); transition: width 300ms ease; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; font-size: 0.95rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.chip { background: var(--chip); color: var(--ink); border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.9rem; font-weight: 700; }
+details.source { border: 2px solid var(--line); border-radius: 14px; margin-bottom: 1rem; background: var(--bg); }
+details.source summary { padding: 0.75rem 1rem; font-weight: 700; color: var(--ink); cursor: pointer; min-height: 44px; }
+.source-body { padding: 0 1rem 1rem; }
+.source-body img { display: block; max-width: 100%; height: auto; border-radius: 8px; background: var(--paper); }
+.source-text { background: var(--paper); color: #1B1B1B; border-radius: 8px; padding: 0.9rem 1rem; font-family: Georgia, 'Source Serif 4', serif; font-size: 1.05rem; }
+.source-text p { margin: 0 0 0.6rem; }
+.cite { font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0 0; }
+.source-text .cite { color: #4A4A4A; text-align: right; }
+.missing { border-radius: 8px; padding: 0.9rem 1rem; background: var(--chip); }
+.q { font-size: 1.3rem; color: var(--ink); font-weight: 700; margin: 0 0 1rem; }
+.tiles { display: grid; gap: 0.6rem; }
+.tile { display: flex; gap: 0.75rem; align-items: flex-start; text-align: left; border: 0; border-radius: 14px; padding: 0.9rem 1rem; min-height: 56px; color: var(--on-tile); font-weight: 700; transition: transform 120ms ease, opacity 200ms ease; }
+.tile:hover:not([disabled]) { transform: translateY(-2px); }
+.tile .letter { flex: none; width: 2rem; height: 2rem; border-radius: 8px; background: rgba(255,255,255,0.22); display: grid; place-items: center; }
+.tile[data-i="0"] { background: var(--a); } .tile[data-i="1"] { background: var(--b); } .tile[data-i="2"] { background: var(--c); } .tile[data-i="3"] { background: var(--d); }
+.tile.dim { opacity: 0.35; }
+.tile.right { outline: 4px solid var(--good); outline-offset: 2px; opacity: 1; }
+.tile.wrong { outline: 4px dashed var(--bad); outline-offset: 2px; opacity: 1; }
+.feedback { margin-top: 1rem; border-radius: 12px; padding: 0.9rem 1rem; }
+.feedback.ok { background: var(--good-bg); color: var(--good); }
+.feedback.no { background: var(--bad-bg); color: var(--bad); }
+.feedback p { margin: 0.25rem 0 0; color: var(--text); }
+.pop { animation: pop 420ms ease; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.03); } 100% { transform: scale(1); } }
+.next-row { display: flex; justify-content: flex-end; margin-top: 1rem; }
+.score-big { font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(2.5rem, 9vw, 4rem); color: var(--ink); font-weight: 700; margin: 0.25rem 0; }
+.table-box { overflow-x: auto; margin-top: 0.75rem; }
+table { width: 100%; border-collapse: collapse; min-width: 480px; }
+th, td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); }
+th { font-size: 0.9rem; color: var(--muted); }
+.badge { display: inline-block; border-radius: 999px; padding: 0.15rem 0.7rem; font-weight: 700; font-size: 0.9rem; }
+.badge.got { background: var(--good-bg); color: var(--good); }
+.badge.rev { background: var(--bad-bg); color: var(--bad); }
+.up { color: var(--good); font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.streak { font-weight: 700; color: var(--accent); }
+.setup { margin-top: 1.5rem; border: 2px dashed var(--accent); }
+.setup h2 { font-size: 1.4rem; margin-bottom: 0.4rem; }
+.setup-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.setup-row .status { font-size: 0.95rem; color: var(--muted); }
+.setup-row .status.ok { color: var(--good); font-weight: 700; }
+.setup-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } .tile, .bar > div { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script id="state" type="application/json">{"sources": {"1": {"label": "Source 1 · Bolívar’s letter", "cite": "Simón Bolívar, “Reply of a South American to a Gentleman of This Island [Jamaica],” September 6, 1815 (adapted)", "img": null}, "2": {"label": "Source 2 · Estates illustration", "cite": "“The Burden Bearer of the Old Régime,” Philip Dorf, Visualized World History", "img": null}, "3": {"label": "Source 3 · Baptist on Haiti", "cite": "Edward E. Baptist, The Half Has Never Been Told, Basic Books, 2014", "img": null}, "4": {"label": "Source 4 · de las Casas", "cite": "Bartolomé de las Casas, An Account, Much Abbreviated, of the Destruction of the Indies, trans. Andrew Hurley, 2003", "img": null}, "5": {"label": "Source 5 · Wollstonecraft", "cite": "Mary Wollstonecraft, A Vindication of the Rights of Woman with Strictures on Political and Moral Subjects, 1792", "img": null, "text": ["“. . . [M]y main argument is built on this simple principle, that if she be not prepared by education to become the companion of man, she will stop the progress of knowledge and virtue; for truth must be common to all, or it will be inefficacious with respect to its influence on general practice. And how can woman be expected to co-operate, unless she know why she ought to be virtuous? . . . If children are to be educated to understand the true principle of patriotism, their mother must be a patriot . . .”"]}, "6": {"label": "Source 6 · Columbian Exchange map", "cite": "Columbian Exchange map, as printed on the quiz", "img": null}, "7": {"label": "Source 7 · Declaration of Independence", "cite": "Thomas Jefferson, Declaration of Independence, 1776", "img": null, "text": ["“We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness . . . That whenever any Form of Government becomes destructive of these ends, it is the Right of the People to alter or to abolish it, and to institute new Government . . . The history of the present King of Great Britain is a history of repeated injuries and usurpations . . . To prove this, let Facts be submitted to a candid world.”"]}}, "questions": [{"n": 1, "topic": "Simón Bolívar", "source": "1", "q": "In this letter, Simón Bolívar’s goal is to", "opts": ["become monarch of the strongest country in South America", "break off diplomatic relations with Europe", "form one nation that unifies all of South America", "convince Mexico to join in his fight against Spain"], "a": 2, "why": "He says South America needs “union” to expel Spain and found a free government."}, {"n": 2, "topic": "Simón Bolívar", "source": "1", "q": "Which line from the letter shows that Bolívar trusted reason more than religion?", "opts": ["“America stands together because it is abandoned by all other nations”", "“through sensible planning and well-directed actions rather than by divine magic”", "“America is attacked by Spain”", "“Then will we march majestically toward that great prosperity”"], "a": 1, "why": "Planning and action instead of “divine magic” is an Enlightenment idea: reason over faith."}, {"n": 3, "topic": "French Revolution", "source": "2", "q": "Which claim is best supported by information from this illustration?", "opts": ["The clergy and the nobles have the least amount of power.", "The Third Estate supported the First and Second Estates.", "The First Estate supported the Third Estate.", "The three Estates shared power equally."], "a": 1, "why": "The Third Estate figure carries the king, nobles, and clergy on its back."}, {"n": 4, "topic": "French Revolution", "source": "2", "q": "How did the situation shown in the illustration help cause the French Revolution?", "opts": ["The Third Estate paid most of the taxes but had little power.", "The clergy wanted the king to raise taxes on the nobles.", "The nobles refused to pay for the king’s army.", "The king shared power with all three Estates."], "a": 0, "why": "Carrying the burden without a voice pushed the Third Estate to demand change in 1789."}, {"n": 5, "topic": "Haitian Revolution", "source": "3", "q": "Which development most directly helped spark the uprising described in this passage?", "opts": ["The spread of French Revolution ideas of liberty and equality", "Napoleon’s sale of Louisiana to the United States", "The creation of the independent nation of Haiti", "Spain’s decision to end the Atlantic slave trade"], "a": 0, "why": "News of “liberty and equality” from 1789 France reached the colony before the 1791 revolt."}, {"n": 6, "topic": "Haitian Revolution", "source": "3", "q": "Which group on Saint-Domingue stood to lose most of its wealth and power as a result of the actions described in this passage?", "opts": ["enslaved Africans", "indigenous peoples", "mulattoes", "French plantation owners"], "a": 3, "why": "The rebels burned the plantations and sugar fields that made the planters rich."}, {"n": 7, "topic": "de las Casas", "source": "4", "q": "What is de las Casas’s main claim about the Spaniards?", "opts": ["They spread Christianity peacefully among Native peoples.", "They destroyed Native peoples through war and greed.", "They were forced to fight because Native peoples attacked first.", "They traded fairly for Native gold."], "a": 1, "why": "He describes “cruel, bloody, and tyrannical warfare” waged for gold and riches."}, {"n": 8, "topic": "de las Casas", "source": "4", "q": "Which line supports the conclusion that de las Casas viewed his fellow Spaniards as hypocritical?", "opts": ["“calling themselves Christians”", "“striking from the face of the earth”", "“and to raise themselves to high estates”", "“have slain and destroyed so many”"], "a": 0, "why": "They claim to be Christians but act with cruelty: saying one thing, doing another."}, {"n": 9, "topic": "Women’s Rights", "source": "5", "q": "Wollstonecraft’s argument for educating women was most influenced by the ideas of", "opts": ["church officials", "Enlightenment thinkers", "laissez-faire economists", "Marxist followers"], "a": 1, "why": "Reason and equal rights for all people are Enlightenment ideas."}, {"n": 10, "topic": "Women’s Rights", "source": "5", "q": "Which line supports the idea that the author leverages traditional roles of women to strengthen her argument for increased equality?", "opts": ["“she will stop the progress of knowledge and virtue”", "“unless she know why she ought to be virtuous?”", "“to understand the true principle of patriotism”", "“their mother must be a patriot”"], "a": 3, "why": "Motherhood is a traditional role; she uses it to argue that women need education."}, {"n": 11, "topic": "Columbian Exchange", "source": "6", "q": "Which of the following was the initial cause of the establishment of the trade routes shown on the map?", "opts": ["The sponsorship of exploration voyages by European monarchs", "The desire to share in the profits of the global silver trade", "Overpopulation in Europe leading to increased migration", "Racism leading Europeans to begin capturing Africans as slaves"], "a": 0, "why": "Voyages like Columbus’s in 1492, paid for by Spain’s monarchs, started the exchange."}, {"n": 12, "topic": "Columbian Exchange", "source": "6", "q": "Which of the following traveled from the Americas to Europe?", "opts": ["Horses", "Wheat", "Potatoes", "Cattle"], "a": 2, "why": "Potatoes ride the arrow from the Americas to Europe, Africa, and Asia."}, {"n": 13, "topic": "Columbian Exchange", "source": "6", "q": "Which item on the map had the deadliest effect on Indigenous peoples of the Americas?", "opts": ["Diseases such as smallpox", "Coffee beans", "Grapes", "Honeybees"], "a": 0, "why": "Indigenous Americans had no immunity, and these diseases killed millions."}, {"n": 14, "topic": "American Revolution", "source": "7", "q": "Jefferson’s idea that people have “unalienable Rights” to “Life, Liberty and the pursuit of Happiness” most closely reflects the ideas of", "opts": ["John Locke", "Thomas Hobbes", "King Louis XIV", "Adam Smith"], "a": 0, "why": "Locke argued people are born with natural rights and may overthrow a government that violates them."}, {"n": 15, "topic": "American Revolution", "source": "7", "q": "The line “let Facts be submitted to a candid world” supports the conclusion that the colonists wanted to", "opts": ["Anger King George III", "Appeal to the philosophes", "Embarrass Parliament", "Gain international support"], "a": 3, "why": "A “candid world” means every nation; they wanted other countries on their side."}]}</script>
+<script id="app-js">
+const STATE = JSON.parse(document.getElementById("state").textContent);
+const QUESTIONS = STATE.questions;
+const TOPICS = ["Simón Bolívar", "French Revolution", "Haitian Revolution", "de las Casas", "Women’s Rights", "Columbian Exchange", "American Revolution"];
+const PRAISE = ["Nice!", "You got it!", "Source-reading pays off!", "Locked in!", "That’s the one!"];
+const HEAD_TAGS = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Mid-Quarter 2 Review Game</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">\n';
+
+const app = document.getElementById("app");
+let round = 1, order = [], idx = 0, streak = 0, results = {};
+let assetsCap = null, artifactCap = null, canSetup = false;
+
+function el(tag, attrs, kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    if (k === "text") n.textContent = attrs[k];
+    else if (k === "class") n.className = attrs[k];
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), attrs[k]);
+    else n.setAttribute(k, attrs[k]);
+  }
+  (kids || []).forEach((c) => { if (c) n.append(c); });
+  return n;
+}
+function save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+function load(key) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function clear() { app.innerHTML = ""; window.scrollTo(0, 0); }
+function safeUrl(u) { return typeof u === "string" && (u.startsWith("/_blob/") || u.startsWith("https://")) ? u : null; }
+
+/* ---------- start screen ---------- */
+function renderStart() {
+  clear();
+  const intro = el("section", { class: "start" }, [
+    el("p", { class: "eyebrow", text: "Grade 10 · Mid-Quarter 2 Review" }),
+    el("h1", { text: "Scout the quiz" }),
+    el("p", { text: "15 questions, same sources and question types as the Mid-Quarter 2 Quiz. Each question shows its source, so read it before you answer. At the end you get a Topic Scoreboard that shows what you own and what you need to study." }),
+    el("div", { class: "rounds" }, [
+      el("button", { class: "round-btn", type: "button", onclick: () => begin(1) }, [el("strong", { text: "Round 1" }), "Start of class. Questions in quiz order."]),
+      el("button", { class: "round-btn", type: "button", onclick: () => begin(2) }, [el("strong", { text: "Round 2" }), "End of class. Same questions, shuffled. See your glow-up."])
+    ]),
+    el("p", { class: "tip" }, [el("strong", { text: "Read the source first. " }), "The source opens above each question. Tap its title to hide it or show it again."])
+  ]);
+  app.append(intro);
+  if (canSetup) app.append(renderSetup());
+}
+
+/* ---------- teacher setup (only people who can edit this page see it) ---------- */
+function renderSetup() {
+  const box = el("section", { class: "card setup", "aria-labelledby": "setup-title" }, [
+    el("p", { class: "eyebrow", text: "Only you see this" }),
+    el("h2", { id: "setup-title", text: "Teacher setup: add the quiz sources" }),
+    el("p", { text: "Add an image of each source box from your quiz (a screenshot works). Students will see it inside the game. Sources 5 and 7 are public domain and already built in." })
+  ]);
+  Object.keys(STATE.sources).forEach((n) => {
+    const s = STATE.sources[n];
+    const status = el("p", { class: "status", text: "" });
+    const actions = el("div", { class: "setup-actions" });
+    if (s.text) {
+      status.textContent = "Built in";
+      status.className = "status ok";
+    } else {
+      status.textContent = s.img ? "Added" : "Not added yet";
+      if (s.img) status.className = "status ok";
+      const input = el("input", { type: "file", accept: "image/png,image/jpeg,image/webp,image/gif", class: "vh" });
+      input.addEventListener("change", () => { if (input.files && input.files[0]) addSource(n, input.files[0], status); });
+      actions.append(el("label", { class: "btn small" }, [s.img ? "Replace image" : "Add image", input]));
+      if (s.img) actions.append(el("button", { class: "btn small secondary", type: "button", onclick: () => removeSource(n, status) }, ["Remove"]));
+    }
+    box.append(el("div", { class: "setup-row" }, [el("div", {}, [el("strong", { text: s.label }), status]), actions]));
+  });
+  return box;
+}
+
+function buildDoc(nextState) {
+  const css = document.getElementById("app-style").textContent;
+  const js = document.getElementById("app-js").textContent;
+  const json = JSON.stringify(nextState).replace(/</g, "\\u003c");
+  return "<!doctype html>\n<html lang=\"en\">\n<head>\n" + HEAD_TAGS + "<style id=\"app-style\">" + css + "</style>\n</head>\n<body>\n<main class=\"wrap\" id=\"app\"></main>\n<script id=\"state\" type=\"application/json\">" + json + "</" + "script>\n<script id=\"app-js\">" + js + "</" + "script>\n</body>\n</html>\n";
+}
+
+async function publishState(nextState, status) {
+  try {
+    await artifactCap.publish(buildDoc(nextState));
+    status.textContent = "Saved. Reloading…";
+  } catch (e) {
+    const code = e && e.code;
+    if (code === "conflict") { status.textContent = "Updating to the newest version…"; return; }
+    if (code === "not_writer" || code === "not_granted" || code === "not_declared" || code === "capability_disabled") { status.textContent = "This view can’t save changes."; canSetup = false; return; }
+    if (code === "rate_limited") { status.textContent = "Saving too fast. Wait a moment, then try again."; return; }
+    status.textContent = "That didn’t save. Try again.";
+  }
+}
+
+async function addSource(n, file, status) {
+  status.className = "status";
+  status.textContent = "Uploading…";
+  try {
+    const res = await assetsCap.upload(file);
+    const nextState = JSON.parse(JSON.stringify(STATE));
+    nextState.sources[n].img = "/_blob/" + res.id;
+    status.textContent = "Saving…";
+    await publishState(nextState, status);
+  } catch (e) {
+    status.textContent = "That upload didn’t work. Try a PNG or JPG under 20 MB.";
+  }
+}
+
+async function removeSource(n, status) {
+  const nextState = JSON.parse(JSON.stringify(STATE));
+  nextState.sources[n].img = null;
+  status.textContent = "Saving…";
+  await publishState(nextState, status);
+}
+
+/* ---------- source panel ---------- */
+function sourcePanel(n) {
+  const s = STATE.sources[n];
+  const body = el("div", { class: "source-body" });
+  const img = safeUrl(s.img);
+  if (s.text) {
+    const box = el("div", { class: "source-text" });
+    s.text.forEach((p) => box.append(el("p", { text: p })));
+    box.append(el("p", { class: "cite", text: "— " + s.cite }));
+    body.append(box);
+  } else if (img) {
+    body.append(el("img", { src: img, alt: s.label + ", as printed on the quiz" }));
+    body.append(el("p", { class: "cite", text: s.cite }));
+  } else {
+    const holder = el("div");
+    const tries = ["source" + n + ".png", "source" + n + ".jpg"];
+    let k = 0;
+    const im = el("img", { alt: s.label + ", as printed on the quiz" });
+    im.addEventListener("error", () => {
+      k += 1;
+      if (k < tries.length) { im.src = tries[k]; return; }
+      holder.innerHTML = "";
+      holder.append(el("div", { class: "missing" }, [el("strong", { text: "This source isn’t in the game yet. " }), "Use " + s.label.split(" · ")[0] + " on your Source Sheet."]));
+    });
+    im.src = tries[0];
+    holder.append(im);
+    body.append(holder);
+    body.append(el("p", { class: "cite", text: s.cite }));
+  }
+  const d = el("details", { class: "source", open: "" }, [el("summary", { text: s.label }), body]);
+  return d;
+}
+
+/* ---------- play ---------- */
+function begin(r) {
+  round = r; idx = 0; streak = 0; results = {};
+  order = QUESTIONS.map((q) => ({ q, perm: r === 2 ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3] }));
+  if (r === 2) order = shuffle(order);
+  renderQuestion();
+}
+
+function renderQuestion() {
+  clear();
+  const { q, perm } = order[idx];
+  const streakEl = el("span", { class: "streak", text: streak >= 2 ? streak + " in a row" : "" });
+  const fill = el("div"); fill.style.width = (idx / order.length * 100) + "%";
+  const tiles = el("div", { class: "tiles" });
+  const feedback = el("div", { class: "feedback", role: "status", hidden: "" });
+  const nextBtn = el("button", { class: "btn", type: "button", hidden: "", onclick: () => { idx += 1; if (idx >= order.length) finish(); else renderQuestion(); } }, [idx === order.length - 1 ? "See my Scoreboard" : "Next question"]);
+  const card = el("div", { class: "card" }, [
+    el("div", { class: "chips" }, [el("span", { class: "chip", text: q.topic })]),
+    sourcePanel(q.source),
+    el("p", { class: "q", text: q.q }),
+    tiles, feedback,
+    el("div", { class: "next-row" }, [nextBtn])
+  ]);
+  perm.forEach((orig, pos) => {
+    const b = el("button", { type: "button", class: "tile", "data-i": String(pos), "data-orig": String(orig) }, [
+      el("span", { class: "letter", text: "ABCD"[pos] }), el("span", { text: q.opts[orig] })
+    ]);
+    b.addEventListener("click", () => choose(b, q, tiles, feedback, nextBtn, card, streakEl));
+    tiles.append(b);
+  });
+  app.append(el("section", { "aria-live": "polite" }, [
+    el("div", { class: "meta" }, [el("span", { text: "Round " + round }), el("span", { text: "Question " + (idx + 1) + " of " + order.length }), streakEl]),
+    el("div", { class: "bar", "aria-hidden": "true" }, [fill]),
+    card
+  ]));
+}
+
+function choose(btn, q, tiles, feedback, nextBtn, card, streakEl) {
+  const picked = Number(btn.dataset.orig);
+  const correct = picked === q.a;
+  results[q.n] = correct;
+  streak = correct ? streak + 1 : 0;
+  [...tiles.children].forEach((b) => {
+    b.disabled = true;
+    const o = Number(b.dataset.orig);
+    if (o === q.a) b.classList.add("right");
+    else if (b === btn) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const ans = q.opts[q.a];
+  feedback.innerHTML = "";
+  feedback.append(
+    el("strong", { text: correct ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : "Not this time. The answer is " + (ans.startsWith("“") ? ans : "“" + ans + "”") }),
+    el("p", { text: "Why: " + q.why })
+  );
+  feedback.className = "feedback " + (correct ? "ok" : "no");
+  feedback.hidden = false;
+  if (correct) { void card.offsetWidth; card.classList.add("pop"); }
+  streakEl.textContent = streak >= 2 ? streak + " in a row" : "";
+  nextBtn.hidden = false;
+  nextBtn.focus();
+}
+
+function tally(res) {
+  const t = {};
+  TOPICS.forEach((name) => { t[name] = { right: 0, total: 0 }; });
+  QUESTIONS.forEach((q) => { t[q.topic].total += 1; if (res && res[q.n]) t[q.topic].right += 1; });
+  return t;
+}
+
+function finish() {
+  save("mq2-review-r" + round, results);
+  const now = tally(results);
+  const prev = round === 2 ? load("mq2-review-r1") : null;
+  const before = prev ? tally(prev) : null;
+  let total = 0; Object.values(now).forEach((v) => { total += v.right; });
+  clear();
+  const cols = before ? ["Topic", "Round 1", "Round 2", "Change", "Status"] : ["Topic", "Round " + round, "Status"];
+  const tbody = el("tbody");
+  let ups = 0;
+  TOPICS.forEach((name) => {
+    const v = now[name];
+    const tr = el("tr");
+    const cells = [name];
+    if (before) {
+      const b = before[name]; const diff = v.right - b.right; if (diff > 0) ups += 1;
+      cells.push(b.right + " / " + b.total, v.right + " / " + v.total, diff > 0 ? "+" + diff : (diff === 0 ? "same" : String(diff)));
+    } else cells.push(v.right + " / " + v.total);
+    cells.forEach((c, i) => tr.append(el("td", { text: c, class: before && i === 3 && c.startsWith("+") ? "up" : "" })));
+    const got = v.right === v.total;
+    tr.append(el("td", {}, [el("span", { class: "badge " + (got ? "got" : "rev"), text: got ? "Got it" : "Review" })]));
+    tbody.append(tr);
+  });
+  let glow;
+  if (before) {
+    let prevTotal = 0; Object.values(before).forEach((v) => { prevTotal += v.right; });
+    const g = total - prevTotal;
+    glow = g > 0 ? "Glow-up: +" + g + " from Round 1, and you improved on " + ups + (ups === 1 ? " topic." : " topics.") : (g === 0 ? "Same score as Round 1. Your Review topics are your study plan for tonight." : "Round 1 was " + prevTotal + ". Your Review topics are your study plan for tonight.");
+  } else if (round === 2) glow = "Play Round 1 on this device to see your glow-up next time.";
+  else glow = total === QUESTIONS.length ? "Perfect round! Head to the SAQ Lab station." : "Pick your two Review topics with the lowest scores. Those are your stations.";
+  const actions = el("div", { class: "actions" });
+  if (round === 1) actions.append(el("button", { class: "btn", type: "button", onclick: () => begin(2) }, ["Play Round 2"]));
+  actions.append(el("button", { class: "btn secondary", type: "button", onclick: renderStart }, ["Back to start"]));
+  app.append(el("section", {}, [
+    el("p", { class: "eyebrow", text: "Round " + round + " complete" }),
+    el("h1", { text: "Your Topic Scoreboard" }),
+    el("p", { class: "score-big", text: total + " / " + QUESTIONS.length }),
+    el("p", { text: glow }),
+    el("div", { class: "card table-box" }, [el("table", {}, [el("thead", {}, [el("tr", {}, cols.map((c) => el("th", { scope: "col", text: c })))]), tbody])]),
+    el("p", { class: "tip" }, [el("strong", { text: "Copy these scores onto page 1 of your study guide. " }), "Any topic marked Review is a station you can visit next."]),
+    actions
+  ]));
+}
+
+renderStart();
+
+(async () => {
+  if (!window.claude || typeof window.claude.use !== "function") return;
+  try {
+    const [a, art] = await Promise.all([window.claude.use("assets"), window.claude.use("artifact")]);
+    assetsCap = a; artifactCap = art;
+    canSetup = !!(assetsCap && artifactCap);
+    if (canSetup && document.querySelector(".start")) renderStart();
+  } catch (e) { canSetup = false; }
+})();
+</script>
+</body>
+</html>
